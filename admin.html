@@ -6,7 +6,7 @@
 <title>لوحة التحكم | بِنتعلّم</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="db.js"></script>
 <style>
 :root{--primary:#E87329;--primary-light:#F5A652;--primary-grad:linear-gradient(135deg,#E87329,#F5A652);--bg:#f5f3ef;--bg2:#edeae4;--sidebar:#1a1a2e;--card:#ffffff;--text:#1a1a2e;--text2:#3d3d5c;--muted:#8a92b0;--border:rgba(232,115,41,0.12);--green:#27ae60;--blue:#2980b9;--yellow:#f39c12;--red:#e74c3c;--shadow:0 4px 20px rgba(0,0,0,0.06);--shadow-card:0 8px 32px rgba(0,0,0,0.08);--radius:16px;}
 *{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
@@ -257,8 +257,6 @@ tr:hover td{background:rgba(232,115,41,0.02);}
         <div class="ni" onclick="showPanel('regs')"><i class="fas fa-user-plus"></i>طلبات التسجيل<span class="nb" id="regCnt">0</span></div>
         <div class="ni" onclick="showPanel('stats')"><i class="fas fa-chart-bar"></i>الإحصائيات</div>
         <div class="ni" onclick="showPanel('settings')"><i class="fas fa-cog"></i>الإعدادات</div>
-        <div class="nav-sec">قاعدة البيانات</div>
-        <div class="ni" onclick="openSqlModal()"><i class="fas fa-database"></i>إعداد Supabase (SQL)</div>
       </nav>
       <div class="sb-foot">
         <div class="sb-user">
@@ -276,7 +274,6 @@ tr:hover td{background:rgba(232,115,41,0.02);}
           <div class="page-title" id="pageTitle">نظرة عامة</div>
         </div>
         <div class="tb-right">
-          <div class="tb-btn" title="إعداد Supabase" onclick="openSqlModal()" style="cursor:pointer"><i class="fas fa-database"></i></div>
           <a href="index.html" class="tb-btn" target="_blank" title="عرض الموقع"><i class="fas fa-external-link-alt"></i></a>
           <div class="tb-av">أ</div>
         </div>
@@ -293,13 +290,12 @@ tr:hover td{background:rgba(232,115,41,0.02);}
             <div class="stat-card"><div class="sc-top"><div class="sc-icon" style="background:rgba(243,156,18,0.1)"><i class="fas fa-user-plus" style="color:var(--yellow)"></i></div><span class="sc-trend" style="background:rgba(243,156,18,0.1);color:var(--yellow)">جديد</span></div><div class="sc-num" id="ov-regs">0</div><div class="sc-label">طلب تسجيل</div></div>
           </div>
           <div class="dash-grid">
-            <div class="dash-card"><div class="dc-head"><h3><i class="fas fa-history" style="color:var(--primary);margin-left:7px"></i>آخر الأنشطة</h3></div><div class="dc-body" id="actFeed"><div class="ai"><div class="ai-dot" style="background:rgba(39,174,96,0.1)"><i class="fas fa-check" style="color:var(--green)"></i></div><div class="ai-info"><p>مرحبًا بك في لوحة التحكم</p><span>منصة بِنتعلّم مع Supabase</span></div><span class="ai-time">الآن</span></div></div></div>
+            <div class="dash-card"><div class="dc-head"><h3><i class="fas fa-history" style="color:var(--primary);margin-left:7px"></i>آخر الأنشطة</h3></div><div class="dc-body" id="actFeed"><div class="ai"><div class="ai-dot" style="background:rgba(39,174,96,0.1)"><i class="fas fa-check" style="color:var(--green)"></i></div><div class="ai-info"><p>مرحبًا بك في لوحة التحكم</p><span>منصة بِنتعلّم</span></div><span class="ai-time">الآن</span></div></div></div>
             <div class="dash-card"><div class="dc-head"><h3><i class="fas fa-bolt" style="color:var(--primary);margin-left:7px"></i>إجراءات سريعة</h3></div><div class="dc-body"><div class="qa">
               <div class="qa-btn" onclick="showPanel('slider')"><i class="fas fa-images"></i>إضافة صورة للسلايدر</div>
               <div class="qa-btn" onclick="showPanel('courses')"><i class="fas fa-book-open"></i>إضافة دورة جديدة</div>
               <div class="qa-btn" onclick="showPanel('videos')"><i class="fab fa-youtube"></i>إضافة فيديو يوتيوب</div>
               <div class="qa-btn" onclick="showPanel('regs')"><i class="fas fa-user-plus"></i>عرض طلبات التسجيل</div>
-              <div class="qa-btn" onclick="openSqlModal()"><i class="fas fa-database"></i>إعداد Supabase</div>
               <a class="qa-btn" href="index.html" target="_blank"><i class="fas fa-eye"></i>معاينة الموقع</a>
             </div></div></div>
           </div>
@@ -319,7 +315,7 @@ tr:hover td{background:rgba(232,115,41,0.02);}
                 <div class="img-upload-area" onclick="document.getElementById('sliderImgInput').click()">
                   <i class="fas fa-cloud-upload-alt"></i>
                   <p>اضغط لاختيار صورة (JPG, PNG, WEBP)</p>
-                  <small>الصورة ستُرفع إلى Supabase Storage</small>
+                  <small>الصورة ستُضغط وتُرفع إلى GitHub تلقائيًا</small>
                   <img id="sliderImgPreview" class="img-preview-thumb" alt="preview">
                 </div>
                 <input type="file" id="sliderImgInput" accept="image/*" style="display:none" onchange="previewLocalImg(this,'sliderImgPreview')">
@@ -560,10 +556,6 @@ tr:hover td{background:rgba(232,115,41,0.02);}
                 <input type="file" id="logoUploadInput" accept="image/*" style="display:none" onchange="previewLogo(this)">
                 <div class="upload-progress" id="logoProgress"><i class="fas fa-spinner"></i>جاري الرفع...</div>
               </div>
-              <div class="fg">
-                <label>كلمة المرور لتغيير الشعار <span style="color:var(--red);">*</span></label>
-                <input type="password" id="logoPassword" placeholder="أدخل كلمة المرور 1939">
-              </div>
               <div class="form-actions">
                 <button class="btn-save" onclick="saveLogo()"><i class="fas fa-save" style="margin-left:6px"></i>حفظ الشعار</button>
               </div>
@@ -571,11 +563,7 @@ tr:hover td{background:rgba(232,115,41,0.02);}
           </div>
           <div class="form-card">
             <h3><i class="fas fa-key"></i>تغيير كلمة المرور</h3>
-            <div class="form-row">
-              <div class="fg"><label>كلمة المرور الحالية</label><input type="password" id="pwOld" placeholder="••••••••"></div>
-              <div class="fg"><label>كلمة المرور الجديدة</label><input type="password" id="pwNew" placeholder="••••••••"></div>
-            </div>
-            <div class="form-actions"><button class="btn-save" onclick="changePw()"><i class="fas fa-save" style="margin-left:6px"></i>تغيير كلمة المرور</button></div>
+            <p style="font-size:0.86rem;line-height:1.9">كلمة المرور محفوظة على الخادم وليست داخل الصفحة. لتغييرها: Vercel ← مشروع bentalem ← Settings ← Environment Variables ← <b dir="ltr">ADMIN_PASSWORD</b> ثم Redeploy.</p>
           </div>
           <!-- ZERO-NINE - PROTECTED -->
           <div class="zn-badge">
@@ -593,22 +581,11 @@ tr:hover td{background:rgba(232,115,41,0.02);}
   </div>
 </div>
 
-<!-- SQL SETUP MODAL -->
-<div class="sql-modal-overlay" id="sqlModal" onclick="if(event.target===this)closeSqlModal()">
-  <div class="sql-modal-box">
-    <button class="sql-close-btn" onclick="closeSqlModal()"><i class="fas fa-times"></i></button>
-    <h3><i class="fas fa-database" style="margin-left:8px"></i>إعداد Supabase — خطوة أولى</h3>
-    <p>قبل استخدام لوحة التحكم، يجب تشغيل الكود التالي مرة واحدة فقط في:<br><strong style="color:#F5A652">Supabase Dashboard → SQL Editor → New Query</strong><br>ثم اضغط Run. هذا سينشئ جميع الجداول ويضبط الصلاحيات ويُنشئ Storage Bucket.</p>
-    <div class="sql-code" id="sqlCode"></div>
-    <button class="sql-copy-btn" onclick="copySql()"><i class="fas fa-copy" style="margin-left:6px"></i>نسخ الكود</button>
-  </div>
-</div>
 
 <div id="adminToast"></div>
 
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
 // ========== دوال الدخول والخروج أولاً (لضمان عمل الزر) ==========
-let adminPass = localStorage.getItem('bentalem_adminPass') || 'bentalem2025';
 
 function toast(msg, type = 'ok', dur = 3000) {
     const t = document.getElementById('adminToast');
@@ -625,40 +602,38 @@ function toast(msg, type = 'ok', dur = 3000) {
     }, dur);
 }
 
-function doLogin() {
+async function doLogin() {
     const u = document.getElementById('lgUser').value.trim();
-    const p = document.getElementById('lgPass').value.trim();
-    const currentPass = localStorage.getItem('bentalem_adminPass') || 'bentalem2025';
-    if (u === 'admin' && p === currentPass) {
-        adminPass = currentPass;
+    const p = document.getElementById('lgPass').value;
+    if (u !== 'admin' || !p) { toast('❌ بيانات دخول غير صحيحة', 'error'); return; }
+    const btn = document.getElementById('loginBtn');
+    btn.disabled = true;
+    try {
+        await db.login(p);
+        document.getElementById('lgPass').value = '';
         document.getElementById('loginPage').style.display = 'none';
         document.getElementById('dashboard').style.display = 'block';
         toast('✅ مرحبًا بك في لوحة التحكم');
-        try { addAct('تم تسجيل الدخول بنجاح', 'مرحبًا بك في لوحة التحكم'); } catch(e) {}
-        try { loadOverviewCounts(); } catch(e) {}
-    } else {
-        toast('❌ بيانات دخول غير صحيحة', 'error');
+        addAct('تم تسجيل الدخول بنجاح', 'مرحبًا بك في لوحة التحكم');
+        loadOverviewCounts();
+    } catch (e) {
+        toast(e.status === 401 ? '❌ بيانات دخول غير صحيحة' : '⚠️ تعذر الاتصال بالخادم: ' + e.message, 'error', 5000);
+    } finally {
+        btn.disabled = false;
     }
 }
 
 function doLogout() {
+    db.logout();
     document.getElementById('dashboard').style.display = 'none';
     document.getElementById('loginPage').style.display = 'flex';
     document.getElementById('lgUser').value = '';
     document.getElementById('lgPass').value = '';
 }
 
-// ========== تهيئة Supabase مع حماية من الأخطاء ==========
-let sb;
-try {
-    const { createClient } = supabase;
-    sb = createClient('https://sbfwmctjxrddwnldjafw.supabase.co', 'sb_publishable_E_YrTw2zDR--HcpUUAewSQ_FUYLYZqU');
-    console.log('Supabase initialized successfully');
-} catch (err) {
-    console.error('Supabase init error:', err);
-    sb = null;
-    toast('⚠️ تحذير: مشكلة في الاتصال بقاعدة البيانات', 'error');
-}
+// ========== البيانات (GitHub عبر /api/db) ==========
+const sb = window.db;
+window.addEventListener('session-expired', () => { doLogout(); toast('⚠️ انتهت الجلسة، سجّل الدخول مرة أخرى', 'error', 5000); });
 
 // ========== دوال عامة ==========
 function toggleSb() { document.getElementById('sidebar').classList.toggle('open'); document.getElementById('sbOverlay').classList.toggle('open'); }
@@ -700,52 +675,32 @@ function previewLocalImg(input, previewId) {
     reader.readAsDataURL(file);
 }
 
+// أقصى بُعد (بكسل) وأقصى حجم مستهدف (KB) بعد الضغط
+const IMG_LIMITS = { sliderImgInput: [1280, 90], logoUploadInput: [300, 15] };
+const kb = n => n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.round(n / 1024) + ' KB';
+
 async function uploadImage(inputId, progressId) {
-    if (!sb) { toast('⚠️ قاعدة البيانات غير متصلة', 'error'); return null; }
     const input = document.getElementById(inputId);
-    if (!input.files[0]) return null;
     const file = input.files[0];
-    const ext = file.name.split('.').pop() || 'jpg';
-    const path = `uploads/${Date.now()}_${Math.random().toString(36).slice(2)}.${ext}`;
+    if (!file) return null;
     const prog = document.getElementById(progressId);
     if (prog) prog.style.display = 'block';
     try {
-        const { error } = await sb.storage.from('bentalem').upload(path, file, { cacheControl:'3600', upsert:false });
-        if (error) throw error;
-        const { data } = sb.storage.from('bentalem').getPublicUrl(path);
-        return data.publicUrl;
+        const r = await db.uploadImage(file, ...(IMG_LIMITS[inputId] || [800, 50]));
+        addAct('تم ضغط الصورة ورفعها', kb(r.before) + ' ← ' + kb(r.after));
+        input.value = '';
+        return r.url;
     } catch(e) {
         console.error('Upload error:', e);
-        toast('⚠️ تعذر رفع الصورة', 'error');
+        toast('⚠️ تعذر رفع الصورة: ' + e.message, 'error', 5000);
         return null;
     } finally {
         if (prog) prog.style.display = 'none';
-        input.value = '';
     }
 }
 
 function getYTId(url) { const m = url.match(/(?:youtu\.be\/|v=|embed\/)([a-zA-Z0-9_-]{11})/); return m ? m[1] : null; }
 
-// SQL Modal
-const SQL_SETUP = `-- Run this ONCE in your Supabase SQL Editor
-create table if not exists hero_slides (id bigint generated always as identity primary key, title text, description text, img_url text, created_at timestamptz default now());
-create table if not exists axes (id bigint generated always as identity primary key, title text not null, description text, icon text default 'fa-star', color text default 'blue', img_url text, sort_order int default 0, created_at timestamptz default now());
-create table if not exists courses (id bigint generated always as identity primary key, title text not null, category text, seats text, short_desc text, long_desc text, img_url text, created_at timestamptz default now());
-create table if not exists training (id bigint generated always as identity primary key, title text not null, description text, img_url text, created_at timestamptz default now());
-create table if not exists videos (id bigint generated always as identity primary key, url text not null, title text, description text, created_at timestamptz default now());
-create table if not exists programs (id bigint generated always as identity primary key, name text not null, cat text, count text, status text default 'active', description text, created_at timestamptz default now());
-create table if not exists partners (id bigint generated always as identity primary key, name text not null, type text, created_at timestamptz default now());
-create table if not exists registrations (id bigint generated always as identity primary key, name text not null, phone text, email text, type text, field text, note text, created_at timestamptz default now());
-create table if not exists site_stats (id int primary key default 1, trainees text default '500', progs text default '30', vols text default '300', parts text default '15');
-create table if not exists site_settings (id int primary key default 1, name text default 'Bentalem', tagline text, description text, email text, whatsapp text, facebook text, youtube text, logo_url text);
-do $$ declare t text; tables text[] := array['hero_slides','axes','courses','training','videos','programs','partners','registrations','site_stats','site_settings']; begin foreach t in array tables loop execute format('alter table %I enable row level security', t); execute format('drop policy if exists "anon_all" on %I', t); execute format('create policy "anon_all" on %I for all to anon using (true) with check (true)', t); end loop; end $$;
-insert into storage.buckets (id, name, public) values ('bentalem', 'bentalem', true) on conflict (id) do update set public=true;
-drop policy if exists "Public bucket access" on storage.objects;
-create policy "Public bucket access" on storage.objects for all using (bucket_id = 'bentalem') with check (bucket_id = 'bentalem');`;
-
-function openSqlModal() { document.getElementById('sqlCode').textContent = SQL_SETUP; document.getElementById('sqlModal').classList.add('open'); }
-function closeSqlModal() { document.getElementById('sqlModal').classList.remove('open'); }
-function copySql() { navigator.clipboard.writeText(SQL_SETUP).then(() => toast('✅ تم نسخ الكود')); }
 
 // ========== OVERVIEW ==========
 async function loadOverviewCounts() {
@@ -1053,7 +1008,7 @@ async function loadRegs() {
     tb.innerHTML = allRegs.map((r,i) => { const date = r.created_at ? new Date(r.created_at).toLocaleDateString('ar-EG') : (r.date || ''); return `<tr><td><strong>${r.name}</strong></td><td>${r.phone||'—'}</td><td>${r.email||'—'}</td><td><span class="chip ${regTypeC[r.type]||'blue'}">${regTypeL[r.type]||r.type||'—'}</span></td><td>${r.field||'—'}</td><td>${date}</td><td><div class="td-actions">${r.id?`<button class="ta-btn del" onclick="deleteReg(${r.id})"><i class="fas fa-trash"></i></button>`:''}</div></td></tr>`; }).join('');
 }
 
-async function deleteReg(id) { if (!confirm('حذف الطلب؟')) return; await sb.from('registrations').delete().eq('id', id); toast('🗑️ تم الحذف'); loadRegs(); }
+async function deleteReg(id) { return deleteRow('registrations', id, loadRegs); }
 
 function exportRegs() {
     const rows = document.getElementById('regsTable').querySelectorAll('tr');
@@ -1068,7 +1023,8 @@ function exportRegs() {
 // ========== GENERIC DELETE ==========
 async function deleteRow(table, id, reloadFn, cntId) {
     if (!confirm('هل تريد الحذف؟')) return;
-    await sb.from(table).delete().eq('id', id);
+    const { error } = await sb.from(table).delete().eq('id', id);
+    if (error) { toast('❌ خطأ في الحذف: ' + error.message, 'error'); return; }
     toast('🗑️ تم الحذف');
     if (reloadFn) reloadFn();
     if (cntId) loadOverviewCounts();
@@ -1105,18 +1061,6 @@ async function saveContact() {
     toast('✅ تم حفظ معلومات التواصل');
 }
 
-function changePw() {
-    const old = document.getElementById('pwOld').value;
-    const nw = document.getElementById('pwNew').value;
-    if (old !== adminPass) { toast('❌ كلمة المرور الحالية غير صحيحة', 'error'); return; }
-    if (!nw || nw.length < 6) { toast('❌ كلمة المرور قصيرة جداً', 'error'); return; }
-    adminPass = nw;
-    localStorage.setItem('bentalem_adminPass', nw);
-    document.getElementById('pwOld').value = '';
-    document.getElementById('pwNew').value = '';
-    toast('✅ تم تغيير كلمة المرور بنجاح');
-}
-
 // ========== LOGO MANAGEMENT ==========
 async function loadLogo() {
     if (!sb) return;
@@ -1141,38 +1085,13 @@ function previewLogo(input) {
 }
 
 async function saveLogo() {
-    const password = document.getElementById('logoPassword').value;
-    if (password !== '1939') {
-        toast('❌ كلمة المرور غير صحيحة! لا يمكن تغيير الشعار.', 'error');
-        return;
-    }
-    const input = document.getElementById('logoUploadInput');
-    if (!input.files.length) {
-        toast('⚠️ اختر صورة أولاً', 'error');
-        return;
-    }
-    const file = input.files[0];
-    const ext = file.name.split('.').pop() || 'png';
-    const path = `logos/logo_${Date.now()}.${ext}`;
-    const prog = document.getElementById('logoProgress');
-    prog.style.display = 'block';
-    try {
-        const { error: uploadError } = await sb.storage.from('bentalem').upload(path, file, { cacheControl: '3600', upsert: true });
-        if (uploadError) throw uploadError;
-        const { data: urlData } = sb.storage.from('bentalem').getPublicUrl(path);
-        const logoUrl = urlData.publicUrl;
-        const { error: updateError } = await sb.from('site_settings').upsert({ id: 1, logo_url: logoUrl });
-        if (updateError) throw updateError;
-        toast('✅ تم تحديث شعار المنصة بنجاح');
-        document.getElementById('logoPassword').value = '';
-        document.getElementById('logoUploadInput').value = '';
-        loadLogo();
-    } catch(err) {
-        console.error(err);
-        toast('❌ فشل رفع الشعار: ' + err.message, 'error');
-    } finally {
-        prog.style.display = 'none';
-    }
+    if (!document.getElementById('logoUploadInput').files.length) { toast('⚠️ اختر صورة أولاً', 'error'); return; }
+    const logoUrl = await uploadImage('logoUploadInput', 'logoProgress');
+    if (!logoUrl) return;
+    const { error } = await sb.from('site_settings').upsert({ logo_url: logoUrl });
+    if (error) { toast('❌ فشل حفظ الشعار: ' + error.message, 'error'); return; }
+    toast('✅ تم تحديث شعار المنصة بنجاح');
+    loadLogo();
 }
 
 // ========== ربط زر الدخول عند تحميل الصفحة ==========
